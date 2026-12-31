@@ -1,5 +1,7 @@
 # ConcordArc
 
+[Open ConcordArc · 在线体验](https://loaff123.github.io/concordarc/)
+
 At 3,278 Ma, zircon spot CNP13F 30.1 fits a 95% Wetherill ellipse if the error correlation is between about 0.142 and 0.807. Test just 0 and 0.95 and you would reject that age twice.
 
 ConcordArc traces where a closed-system U–Pb curve meets the measurement ellipse as correlation varies. It is for students and geoscientists reading tables that give two ratio errors without a separate correlation column. You can test a range of assumptions before deciding whether to seek the original reduction data.
