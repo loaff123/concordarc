@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <title>ConcordArc · Zircon U–Pb lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23066060'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='7' transform='rotate(-40 16 16)' stroke='white' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 42" width="40" height="40">
+    <rect width="42" height="42" rx="11" fill="#075856"/>
+    <g fill="none" stroke-width="1.7"><ellipse cx="21" cy="21" rx="17.2" ry="8.4" transform="rotate(-44 21 21)" stroke="#8de1ce"/>
+    <path d="M5 31 Q16 15 37 12" stroke="white"/></g><circle cx="20" cy="18" r="3.4" fill="#ffc16e"/>
+  </svg>ConcordArc</div>
+  <div class="actions">
+    <button type="button" id="lang" lang="zh-CN">简体中文</button>
+    <button type="button" id="download" class="primary" disabled>
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>
+      <span data-zh="导出 JSON">Export JSON</span></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="eyebrow" data-zh="锆石 U–Pb 定年实验室">Zircon U–Pb lab</div>
+    <h1 data-zh="哪些年龄与这颗锆石的测量结果相符？">Which ages fit this zircon?</h1>
+    <p data-zh="改变两个同位素比值的误差相关系数，观察同一测点可接受的年龄如何变化。">Vary the correlation between two isotope ratio errors and see which ages remain compatible with one spot.</p>
+  </div>
+  <div class="layout">
+    <section class="panel form">
+      <div class="row"><h2 data-zh="测点数据">Spot data</h2><button id="reset" data-zh="重置">Reset</button></div>
+      <label for="preset" data-zh="示例测点">Example spot</label>
+      <select id="preset"></select>
+      <div class="pair">
+        <label>²⁰⁷Pb / ²³⁵U<input type="number" id="x" step="any" required></label>
+        <label><span data-zh="绝对 1σ（x）">Absolute 1σ (x)</span><input type="number" step="any" id="sx" required></label>
+        <label>²⁰⁶Pb / ²³⁸U<input type="number" id="y" step="any" required></label>
+        <label><span data-zh="绝对 1σ（y）">Absolute 1σ (y)</span><input type="number" step="any" id="sy" required></label>
+      </div>
+      <p id="source"></p>
+      <hr>
+      <h2 data-zh="误差相关系数">Error correlation</h2>
+      <p class="note" data-zh="ρ 的取值范围为假设值，须在 −0.999 到 0.999 之间。">The ρ range is hypothetical. Use values from −0.999 to 0.999.</p>
+      <div class="pair">
+        <label><span data-zh="ρ 下限">Lower ρ</span><input type="number" min="-0.999" max="0.999" id="low" step="any" required></label>
+        <label><span data-zh="ρ 上限">Upper ρ</span><input type="number" min="-0.999" max="0.999" id="high" step="any" required></label>
+        <label><span data-zh="选定的 ρ">Selected ρ</span><input type="number" min="-0.999" max="0.999" id="rho" step="any" required></label>
+        <label><span data-zh="联合置信度">Joint level</span><select id="level"><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+      </div>
+      <input id="correlation" aria-label="Selected correlation" type="range" step="any">
+      <p role="alert" id="error"></p>
+    </section>
+    <div id="results">
+      <section class="panel figure">
+        <div class="row"><h2 data-zh="Wetherill 协和图">Wetherill concordia</h2>
+          <span id="plotLabel"></span></div>
+        <svg id="plot" role="img" aria-labelledby="plotTitle plotDesc"></svg>
+        <div class="legend">
+          <span><i class="line"></i><span data-zh="协和曲线">Concordia</span></span>
+          <span><i class="ellipse"></i><span data-zh="选定的 ρ">Selected ρ</span></span>
+          <span><i class="limits"></i><span data-zh="ρ 上下限">ρ limits</span></span>
+          <span><i class="spot">+</i><span data-zh="测点">Spot</span></span>
+          <span><i class="dot"></i><span data-zh="探查年龄">Probe</span></span>
+        </div>
+      </section>
+      <section class="panel timeline">
+        <div class="row"><h2 data-zh="相容年龄（Ma）">Compatible ages (Ma)</h2><span class="unit" data-zh="Ma = 百万年">Ma = million years</span></div>
+        <div id="bands"></div>
+        <div class="probe">
+          <label for="age" data-zh="探查年龄（Ma）">Probe age (Ma)</label>
+          <input id="age" type="number" min="0" max="4600" step="any" required>
+          <input id="slider" type="range" step="any" aria-label="Probe age in Ma">
+        </div>
+        <div id="reading" role="status"></div>
+      </section>
+    </div>
+  </div>
+  <noscript>This lab requires JavaScript. 本工具需要启用 JavaScript。</noscript>
+  <details class="panel">
+    <summary data-zh="如何解读结果与计算假设">How to read the results and assumptions</summary>
+    <div id="guide"></div>
+  </details>
+</main>
+<footer class="wrap row"><span data-zh="在浏览器本地计算，数据保留在本机。">Calculated in your browser. Data stays on this device.</span><a href="./LICENSE" download="LICENSE.txt" data-zh="下载 MIT 许可">MIT license</a></footer>
+</body>
+</html>
