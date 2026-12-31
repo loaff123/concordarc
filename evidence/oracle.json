@@ -1,0 +1,1 @@
+{"ok": true, "seed": 476821, "cases": 272, "max_endpoint_error_Ma": 8.74933903105557e-10, "random": 192, "probes": 2929, "disjoint": 32, "empty": 37, "narrow": 64, "clipped": 31, "endpoints": 1550, "split": 32, "near_in": 24, "near_out": 24, "negative_controls": 3}
